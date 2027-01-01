@@ -55,13 +55,7 @@ A aplicação conta com uma interface desenvolvida com foco em:
    git clone https://github.com/Cardoso55/sistema-ferias.git
    ```
 
-2. Acesse a pasta do projeto:
-
-   ```bash
-   cd SistemaFérias
-   ```
-
-3. Abra o arquivo principal da aplicação no navegador ou utilize o ambiente de execução configurado para o projeto.
+2. Abra o arquivo principal da aplicação no navegador ou utilize o ambiente de execução configurado para o projeto.
 
 ## 🎯 Objetivo do projeto
 
