@@ -1,0 +1,74 @@
+/* ==========================================================================
+   RESET CSS - Base Styles & Box Sizing Normalization
+   ========================================================================== */
+
+/* 1. Box Sizing Universal */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Configurações Globais do HTML e Body */
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. Remoção de Estilos Padrão em Listas */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 4. Elementos de Mídia Responsivos */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 5. Herança de Fonte para Formulários */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+/* 6. Acessibilidade e Interação em Botões e Links */
+button,
+a {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 7. Textarea sem Redimensionamento Desproporcional */
+textarea {
+  resize: vertical;
+}
+
+/* 8. Reset de Títulos e Parágrafos */
+h1, h2, h3, h4, h5, h6, p {
+  overflow-wrap: break-word;
+}

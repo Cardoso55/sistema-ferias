@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Férias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <h1>Controle de Férias</h1>
+        <button type="button" id="btnRegras">Regras</button>
+        <button id="btnCadastrarMotorista">+ Cadastrar Funcionário</button>
+    </header>
+
+    <!-- MODAL CADASTRO DE MOTORISTA -->
+    <div id="modalCadastroMotorista" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Cadastro de Funcionário</h3>
+            <form class="cadastro-motorista">
+                <label for="nome">Nome do Funcionário:</label>
+                <input type="text" id="nome" name="nome" required>
+                <label for="data_admissao">Data de Admissão:</label>
+                <input type="date" id="data_admissao" name="data_admissao" required>
+
+                <label for="divisao">Divisão das férias (vazio = tudo de uma vez)</label>
+                <input type="text" id="divisao" placeholder="ex.: 15+15">
+
+                <label class="opcao-checkbox" for="ferias_em_dia">
+                    <input type="checkbox" id="ferias_em_dia" name="ferias_em_dia" checked>
+                    <span>Os períodos de férias anteriores (com prazo já vencido) já foram tirados</span>
+                </label>
+
+                <div class="acoes-modal">
+                    <button type="button" onclick="document.getElementById('modalCadastroMotorista').style.display = 'none'">Cancelar</button>
+                    <button type="submit">Cadastrar Funcionário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- FIM DO MODAL CADASTRO DE MOTORISTA -->
+
+    <section id="bento" aria-label="Resumo"></section>
+
+    <!-- LISTA DE MOTORISTAS -->
+    <div class="lista-motoristas">
+        <div class="secao-topo">
+            <h2>Lista de Funcionários <span id="contador-motoristas" class="contador"></span></h2>
+            <input type="search" id="busca-motorista" class="busca-motorista"
+                   placeholder="Pesquisar funcionário pelo nome..." aria-label="Pesquisar funcionário pelo nome" autocomplete="off">
+        </div>
+        <ul id="lista-motoristas">
+            <!-- A lista de motoristas será preenchida aqui -->
+        </ul>
+    </div>
+
+    <div id="containerAgenda">
+        <h2>Agenda de Férias dos Funcionários</h2>
+        <div class="tabela-scroll">
+            <table>
+                <thead>
+                <tr>
+                    <th>Funcionário</th>
+                    <th>Período</th>
+                    <th>Dias</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+                <tbody id="tabelaAgendaBody">
+                <!-- Os agendamentos serão inseridos aqui via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para alterar data de férias -->
+    <div id="modalAlterarData" style="display: none;">
+        <div class="modal-content">
+            <h3>Alterar Data de Início das Férias</h3>
+
+            <form id="formAlterarData">
+                <input type="hidden" id="modalAgendamentoId">
+
+                <div>
+                    <label for="modalNovaData">Nova Data de Início:</label>
+                    <input type="date" id="modalNovaData" required>
+                </div>
+
+                <div class="acoes-modal">
+                    <button type="button" onclick="fecharModalAlterarData()">Cancelar</button>
+                    <button type="submit">Salvar Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE REGRAS -->
+    <div id="modalRegras" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Regras de Férias</h3>
+            <form id="formRegras">
+                <label for="regra_total">Dias de férias por período</label>
+                <input type="number" id="regra_total" name="total" min="1" step="1" required>
+                <label for="regra_maxPartes">Máximo de partes</label>
+                <input type="number" id="regra_maxPartes" name="maxPartes" min="1" step="1" required>
+                <label for="regra_minMaior">Mínimo da parte principal (dias)</label>
+                <input type="number" id="regra_minMaior" name="minMaior" min="1" step="1" required>
+                <label for="regra_minDemais">Mínimo das demais partes (dias)</label>
+                <input type="number" id="regra_minDemais" name="minDemais" min="1" step="1" required>
+                <label for="regra_intervalo">Intervalo desejado entre as partes (dias)</label>
+                <input type="number" id="regra_intervalo" name="intervalo" min="0" step="1" required>
+                <label for="regra_maxSimultaneo">Máximo de funcionários de férias ao mesmo tempo</label>
+                <input type="number" id="regra_maxSimultaneo" name="maxSimultaneo" min="1" step="1" required>
+                <label for="regra_mesesPrazo">Prazo para iniciar (meses)</label>
+                <input type="number" id="regra_mesesPrazo" name="mesesPrazo" min="1" step="1" required>
+
+                <fieldset class="folgas">
+                    <legend>Descanso semanal</legend>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="0"><span>Domingo</span></label>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="1"><span>Segunda</span></label>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="2"><span>Terça</span></label>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="3"><span>Quarta</span></label>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="4"><span>Quinta</span></label>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="5"><span>Sexta</span></label>
+                    <label class="opcao-checkbox"><input type="checkbox" name="folga" value="6"><span>Sábado</span></label>
+                </fieldset>
+                <label for="regra_feriados">Feriados locais (ex.: 25/01, 09/07)</label>
+                <input type="text" id="regra_feriados" name="feriados">
+
+                <div class="acoes-modal">
+                    <button type="button" id="btnRegrasPadrao">Padrão</button>
+                    <button type="button" onclick="document.getElementById('modalRegras').style.display = 'none'">Cancelar</button>
+                    <button type="submit">Salvar Regras</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE DIVISÃO -->
+    <div id="modalDivisao" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Dividir Férias</h3>
+            <form id="formDivisao">
+                <input type="hidden" id="divisaoId">
+                <label for="novaDivisao">Dias de cada parte (ex.: 15+15 ou 20+10)</label>
+                <input type="text" id="novaDivisao">
+                <div class="acoes-modal">
+                    <button type="button" onclick="document.getElementById('modalDivisao').style.display = 'none'">Cancelar</button>
+                    <button type="submit">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
